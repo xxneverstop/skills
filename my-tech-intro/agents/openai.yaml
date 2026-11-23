@@ -1,0 +1,6 @@
+interface:
+  display_name: "技术原理讲解"
+  short_description: "沿着一次真实执行讲清技术原理、源码调用、组件协作和数据流"
+
+policy:
+  allow_implicit_invocation: false

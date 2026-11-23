@@ -1,0 +1,6 @@
+interface:
+  display_name: "回答并保存 Markdown"
+  short_description: "用通俗中文回答当前问题，并将完整答案保存为 Markdown 文件"
+
+policy:
+  allow_implicit_invocation: false

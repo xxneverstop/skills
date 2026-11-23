@@ -1,0 +1,6 @@
+interface:
+  display_name: "直接处理任务"
+  short_description: "按当前请求直接处理任务，无需自动选择或加载其他技能流程"
+
+policy:
+  allow_implicit_invocation: false

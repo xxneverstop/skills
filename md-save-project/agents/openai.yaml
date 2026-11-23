@@ -1,0 +1,6 @@
+interface:
+  display_name: "项目分析存档"
+  short_description: "结合实际代码分析项目结构、运行流程或实现细节，并保存为文档"
+
+policy:
+  allow_implicit_invocation: false

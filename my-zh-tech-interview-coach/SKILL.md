@@ -1,6 +1,6 @@
 ---
-name: zh-tech-interview-coach
-description: Use when the user wants a Chinese spoken answer for a technical interview question, or wants to iteratively refine a practice transcript into a stronger interview script. Best suited for campus-hire big-tech interview prep, with Java backend as the primary target and moderate alignment toward Agent, LLM application, AI application, and platform backend roles.
+name: my-zh-tech-interview-coach
+description: Invoke explicitly as $my-zh-tech-interview-coach to draft a Chinese spoken answer for a technical interview or refine a practice transcript. Best suited for campus-hire big-tech interview prep, with Java backend as the primary target and moderate alignment toward Agent, LLM application, AI application, and platform backend roles.
 ---
 
 # Zh Tech Interview Coach

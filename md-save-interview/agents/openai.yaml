@@ -1,0 +1,6 @@
+interface:
+  display_name: "面试讲稿存档"
+  short_description: "把面试问题整理成容易练习且经得起追问的口述稿，并保存为文档"
+
+policy:
+  allow_implicit_invocation: false

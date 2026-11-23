@@ -1,0 +1,6 @@
+interface:
+  display_name: "只读问答"
+  short_description: "按需阅读文件或代码，直接回答问题，并保持工作区处于只读状态"
+
+policy:
+  allow_implicit_invocation: false

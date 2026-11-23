@@ -1,5 +1,6 @@
 ---
-description: Read-only Q&A mode — answer the question directly, reading files as needed, but never modifying anything. Use when user invokes /just-answer.
+name: just-answer
+description: Read-only Q&A mode — answer the question directly, reading files as needed, but never modifying anything. Invoke explicitly as $just-answer.
 argument-hint: [question]
 arguments: question
 ---

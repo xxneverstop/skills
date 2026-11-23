@@ -1,5 +1,6 @@
 ---
-description: Answer interview-style questions and save the answer to a markdown file. Use when user invokes /md-save-interview. Designed for producing oral, memorizable interview scripts with follow-up defense.
+name: md-save-interview
+description: Answer interview-style questions and save the answer to a markdown file. Invoke explicitly as $md-save-interview. Designed for producing oral, memorizable interview scripts with follow-up defense.
 argument-hint: [question]
 arguments: question
 ---

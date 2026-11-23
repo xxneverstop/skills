@@ -1,5 +1,6 @@
 ---
-description: Answer the user's question about a project and save the answer to a markdown file. Use when user invokes /md-save-project. Designed for project analysis, source-code-level accuracy, and technical deep-dives.
+name: md-save-project
+description: Answer the user's question about a project and save the answer to a markdown file. Invoke explicitly as $md-save-project. Designed for project analysis, source-code-level accuracy, and technical deep-dives.
 argument-hint: [question]
 arguments: question
 ---

@@ -1,5 +1,6 @@
 ---
-description: Analyze any GitHub repo — explains what it is, what it does, how to use it, with plain-language introductions and examples. Outputs a Chinese-language MD report.
+name: my-github-repo-down
+description: Analyze any GitHub repo — explains what it is, what it does, how to use it, with plain-language introductions and examples. Outputs a Chinese-language MD report. Invoke explicitly as $my-github-repo-down with a GitHub repository URL.
 argument-hint: <github-repo-url>
 arguments: [repoUrl]
 ---

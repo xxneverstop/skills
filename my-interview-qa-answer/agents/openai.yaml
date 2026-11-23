@@ -1,0 +1,7 @@
+interface:
+  display_name: "Interview Q&A Answer"
+  short_description: "用自然口语且技术准确的方式回答并打磨各类技术面试问题"
+  default_prompt: "Use $my-interview-qa-answer to answer this interview question in natural, source-accurate Chinese."
+
+policy:
+  allow_implicit_invocation: false

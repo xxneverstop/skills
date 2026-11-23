@@ -1,4 +1,4 @@
-﻿# codex-skills
+# codex-skills
 
 Personal Codex skills for reusable workflows.
 
@@ -8,6 +8,6 @@ Personal Codex skills for reusable workflows.
 - git-main-release
 - my-work-summary
 - work-item-summary
-- zh-tech-interview-coach
+- my-zh-tech-interview-coach
 
 These skills are exported from the local Codex skills directory, excluding system skills.

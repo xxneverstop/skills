@@ -1,0 +1,6 @@
+interface:
+  display_name: "改动记录存档"
+  short_description: "完成指定的功能改动或优化，并将实际变更与验证结果写入文档"
+
+policy:
+  allow_implicit_invocation: false

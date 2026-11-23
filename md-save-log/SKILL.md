@@ -1,5 +1,6 @@
 ---
-description: Perform a functional optimization/improvement/feature and save the change record to markdown. Use when user invokes /md-save-log.
+name: md-save-log
+description: Perform a functional optimization/improvement/feature and save the change record to markdown. Invoke explicitly as $md-save-log.
 argument-hint: [task description]
 arguments: task
 ---

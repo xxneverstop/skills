@@ -1,5 +1,6 @@
 ---
-description: Answer the user's question and save the answer to a markdown file. Use when user invokes /md-save.
+name: md-save
+description: Answer the user's question and save the answer to a markdown file. Invoke explicitly as $md-save.
 argument-hint: [question]
 arguments: question
 ---

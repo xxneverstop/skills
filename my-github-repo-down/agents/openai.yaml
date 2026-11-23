@@ -1,0 +1,6 @@
+interface:
+  display_name: "GitHub 仓库解读"
+  short_description: "根据仓库链接阅读源码，用中文介绍项目用途、架构和使用方法"
+
+policy:
+  allow_implicit_invocation: false

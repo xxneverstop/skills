@@ -1,11 +1,11 @@
 ---
 name: my-work-summary
-description: Summarize the user's actual completed work when they ask to review yesterday's work, the last few days, or the current phase. Use this skill to inspect current project changes, git log, git diff, recent files, commit history, README, AGENTS.md, CLAUDE.md, task notes, deployment and configuration files, SQL changes, Docker and environment configuration, script updates, terminal traces, and the current session, then group the evidence into concise to-do style objects, corresponding completed items, and next-step plans. Do not summarize by file, by chat history, or by commit list. Do not fabricate outcomes that are not supported by evidence.
+description: Summarize the user's actual completed work from yesterday, the last few days, or the current phase. Invoke explicitly as $my-work-summary. Use this skill to inspect current project changes, git log, git diff, recent files, commit history, README, AGENTS.md, CLAUDE.md, task notes, deployment and configuration files, SQL changes, Docker and environment configuration, script updates, terminal traces, and the current session, then group the evidence into concise to-do style objects, corresponding completed items, and next-step plans. Do not summarize by file, by chat history, or by commit list. Do not fabricate outcomes that are not supported by evidence.
 ---
 
 # My Work Summary
 
-Use this skill when the user says things like:
+After invoking $my-work-summary, the request can specify a period like:
 
 - “总结一下昨天做了什么”
 - “总结一下前两天工作”

@@ -1,0 +1,6 @@
+interface:
+  display_name: "中文技术面试教练"
+  short_description: "把技术面试题或练习原稿打磨成准确自然、可以直接练习的中文讲稿"
+
+policy:
+  allow_implicit_invocation: false

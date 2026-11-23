@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI 面试答案存档"
+  short_description: "生成能讲清技术判断、实践过程和取舍的 AI 面试讲稿并保存"
+
+policy:
+  allow_implicit_invocation: false

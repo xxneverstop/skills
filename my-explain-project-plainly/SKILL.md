@@ -1,6 +1,6 @@
 ---
 name: my-explain-project-plainly
-description: Explain an unfamiliar codebase or project in plain Chinese by mapping its architecture, key terms, end-to-end data flow, entry points, states, and failure paths. Use when the user asks to understand, analyze, introduce, or document a project's overall structure.
+description: Explain an unfamiliar codebase or project in plain Chinese by mapping its architecture, key terms, end-to-end data flow, entry points, states, and failure paths. Invoke explicitly as $my-explain-project-plainly to understand, analyze, introduce, or document a project's overall structure.
 ---
 
 # 用大白话讲清楚代码项目

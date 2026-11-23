@@ -1,0 +1,6 @@
+interface:
+  display_name: "实施计划"
+  short_description: "先生成可审阅的实施计划，确认后执行指定计划并记录验证结果"
+
+policy:
+  allow_implicit_invocation: false

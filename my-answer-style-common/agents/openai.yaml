@@ -1,0 +1,7 @@
+interface:
+  display_name: "简洁说人话"
+  short_description: "用精简、清楚、自然且通俗易懂的中文直接回答各类问题"
+  default_prompt: "Use $my-answer-style-common to answer this question clearly and concisely in plain Chinese."
+
+policy:
+  allow_implicit_invocation: false
