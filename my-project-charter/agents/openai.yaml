@@ -1,0 +1,6 @@
+interface:
+  display_name: "项目常驻规约"
+  short_description: "为项目生成定位、协作规则、路线图和文档索引，写成每次开工都会读到的常驻文件"
+
+policy:
+  allow_implicit_invocation: false

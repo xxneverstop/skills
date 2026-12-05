@@ -1,0 +1,6 @@
+interface:
+  display_name: "面试故事档案"
+  short_description: "把项目里实际解决过的问题整理成准确又通俗的故事档案，保存到 docs/narrative/"
+
+policy:
+  allow_implicit_invocation: false

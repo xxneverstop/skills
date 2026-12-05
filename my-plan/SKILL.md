@@ -12,30 +12,53 @@ This skill has two modes. `create` and `execute` are arguments to the skill, **n
 
 If the mode is missing, ask which mode the user wants. Never treat `create` as permission to implement. Work from the repository root and follow applicable `AGENTS.md` / repository instructions.
 
-## 0. Output language and readability (mandatory for both modes)
+## 0. Readability (mandatory for both modes)
 
-Read **`assets/writing-guide.md` before writing a Plan or Build Log**, and follow it together with the appropriate template. The default document language is **clear, accurate Simplified Chinese** unless the user requests otherwise. Keep code identifiers, paths, flags and API names exactly as in the repository.
+The reader is the user: he owns the project but reads these documents **without opening the code**, to judge whether the plan is right and what actually changed.
 
-Use Context7 proactively whenever the task needs library or API documentation, code generation with a library or platform, or setup and configuration instructions. Resolve the dependency and check the version the project actually uses. When Context7 is unavailable, rate-limited, or missing that version, consult official documentation or pinned upstream source and record the fallback when it affects the result.
+Read **`assets/writing-guide.md` before writing** a Plan or Build Log. It holds all the writing rules; this section only names the ones that most often go wrong.
 
-**Priority order: understandable → accurate → complete → concise.** Do not increase readability by hiding important constraints or inventing details.
+**Hard length limits.** These are ceilings, not targets. Count them in the finished document, not by feel.
 
-1. **Explain the point before the mechanism.** For every major section answer, in order: **为什么要改 → 改完是什么样 → 具体怎么做**. Start the document with a 30-second overview understandable without reading code.
-2. **One idea per paragraph/bullet.** Prefer short sentences, common verbs and direct cause-and-effect statements. Avoid long strings of technical nouns, compressed slash-separated jargon, slogans and redundant background discussion.
-3. **Explain terms at first use.** Example: `检查点（checkpoint）：把当前任务进度保存下来，重启后可以接着执行。` Thereafter use the technical term normally. Do not explain common developer terms unnecessarily.
-4. **Make abstract changes visible.** Show one grounded `改动前 → 改动后` diagram for every nontrivial Plan. For multi-step behavior or multiple modules, add a **small execution/data-flow diagram** where it genuinely helps. Add state/exception diagrams only where they clarify real complexity. For simple changes, a short ASCII flow is enough. Diagrams must describe actual/proposed code, not decorative concepts.
-5. **Keep diagrams small and accompanied by prose.** Normally 3–8 nodes, preferably no more than 10. Use `text`/ASCII for simple flows; Mermaid when branches or relationships make plain text unclear. Immediately below each diagram, explain in 1–3 sentences **what changed**. Label critical edges and make success/failure branches distinguishable. Do not repeat a diagram's content verbatim in paragraphs.
-6. **Use concrete facts.** Refer to confirmed files, functions, observed behavior and real commands where available. Separate `已确认` from `待确认`. Do not present proposed behavior as existing behavior.
-7. **Layer the detail.** Summary first, then user-visible behavior, then technical design, then file edits and tests. Avoid introducing low-level classes/types in the executive summary. Keep details necessary for implementation in later sections.
-8. **Avoid table overload.** Use a table only for real comparison or a short file/test checklist; prefer a few bullets for explanations. Do not create long cells or tables with many columns.
-9. **Every statement of benefit must be testable.** Prefer “失败后保留进度，重新启动能继续执行” over “提升可靠性”. Don't claim measured performance without evidence.
+| Object | Limit |
+| --- | --- |
+| Paragraph | 4 lines or 150 characters, whichever comes first |
+| Sentence | 60 characters up to a full stop |
+| Table cell | 60 characters |
+| Section 1 ("30 秒读懂") | 6 lines of prose |
+| Key details (`3.2`) | At most 4 details, each at most 3 short paragraphs |
 
-**Readability self-check before saving:**
-- Can a developer unfamiliar with this submodule state the goal, behavior change and scope after reading section 1?
-- Does each nontrivial diagram match the described flow and avoid ungrounded components?
-- Are the new terms explained, vague slogans removed, and important branches/boundaries preserved?
-- Are paths, tests, acceptance criteria and unknowns still precise enough for a new agent session to execute?
-If not, revise the document before finishing.
+**What makes a document hard to read, and what to do instead:**
+
+- **A paragraph that answers five questions.** Split it by the question each part answers. If the parts are peers, use a short list.
+- **Code identifiers used as prose.** Keep a backticked identifier only when the reader must find it in the repo, could confuse it with something else, or must type it as a command. Otherwise say what it does in Chinese.
+- **A table cell that carries a paragraph.** Leave the conclusion in the cell and move the explanation below the table.
+- **Several validation results merged into one table row.** One check per row; put changes between runs in the prose under the table.
+- **Filling every section to look complete.** A section that does not apply gets one sentence saying so (for example "本次没有访问外部系统") and its table is dropped.
+
+**Rules that still hold:**
+
+1. **Conclusion first.** The first sentence of each section is its conclusion. Reading only first sentences should give the whole thread.
+2. **Explain terms at first use.** Example: `检查点（checkpoint）：把当前任务进度保存下来，重启后可以接着执行。`
+3. **One small diagram per question.** 3–8 nodes, Chinese labels, one sentence under it saying what to notice. Never draw modules that do not exist; mark planned ones `新增`.
+4. **Layer the detail.** Summary → visible behavior → design → files and tests.
+5. **Testable claims only.** Prefer “失败后保留进度，重新启动能继续执行” over “提升可靠性”.
+
+Priority order: understandable → accurate → complete → concise. **Compress the wording, never the information.** Design details, boundaries, tests and risks all stay; they are rewritten in a readable form.
+
+**Measure before finishing.** A document that breaks the limits is not finished, however complete its content is.
+
+1. After writing, check its paragraphs, sentences and table cells against the limits above.
+2. Fix every overrun: split, break, or move out of the cell.
+3. Then run the checklist at the end of the writing guide.
+
+Use Context7 proactively whenever the task needs library or API documentation, code generation with a library or platform, or setup and configuration instructions.
+
+- Resolve the dependency and check the version the project actually uses.
+- If Context7 is unavailable, rate-limited, or missing that version, consult official documentation or pinned upstream source.
+- Record the fallback when it affects the result.
+
+The default document language is **clear, accurate Simplified Chinese** unless the user requests otherwise. Keep code identifiers, paths, flags and API names exactly as in the repository.
 
 ## 1. Files and naming
 
@@ -51,8 +74,12 @@ If not, revise the document before finishing.
 1. **Inspect first.** Read the request, relevant code entry points, current behavior, tests, `AGENTS.md`, and Git status where available. Distinguish repository observations from assumptions. Never fabricate file paths, APIs, test commands or diagrams. Do not edit application code or tests in create mode.
 2. **Define the change.** State the goal, observable before/after behavior, what's included and excluded, implementation approach, important design reasons, phases, affected files, tests, risks, rollback and manual steps. Prefer a small coherent solution.
 3. **Sketch before detailing.** Create a grounded before/after diagram. For nontrivial flows, add a separate compact main-flow/exception-flow diagram **near the explanation it supports**, not as an appendix of decorative diagrams.
-4. **Write the plan.** Read `assets/plan-template.md` and use its section order. Use clear Chinese and fill with actual repository knowledge; do not output raw template placeholders. Mark a genuine unknown as `待确认` and say how it will be verified. Put `status: draft` and the intended build-log path in frontmatter; **never mark approved automatically**.
-5. **Finish and stop.** Return the created Plan path, the one-sentence core approach and any blocking review question. **Do not implement, commit, install dependencies, migrate data, deploy or generate a fake Build Log.**
+4. **Write the plan.** Read `assets/plan-template.md` and use its section order. Fill it with what you found in the repository:
+   - In `3.2 关键细节`, one detail per sub-heading, in the `做什么 → 怎么做 → 边界` form. This is the section that turns into a wall of text; do not merge several details into one paragraph.
+   - Keep the file table to one line per file. Anything longer goes in the paragraph under the table.
+   - Mark a genuine unknown as `待确认` and say how it will be verified. Put `status: draft` and the intended build-log path in frontmatter; **never mark approved automatically**.
+5. **Measure and fix.** Check the finished Plan against the length limits in section 0. Split every long paragraph, break long sentences, move explanations out of table cells. Then run the checklist at the end of the writing guide.
+6. **Finish and stop.** Return the created Plan path, the one-sentence core approach and any blocking review question. **Do not implement, commit, install dependencies, migrate data, deploy or generate a fake Build Log.**
 
 A Plan must remain usable by a new session with repository access. The clear-language rule does **not** excuse missing function-level responsibilities, boundaries, steps or test criteria.
 
@@ -66,11 +93,36 @@ On execution, always re-read the **current on-disk Plan**, including user edits.
 
 1. **Reopen and baseline.** Confirm the Plan exists and is actionable. Read current repository instructions and relevant code. If Git is available, record branch, `HEAD`, status and pre-existing edits/untracked files. Do not erase, reset, stash or misattribute prior work. If changes overlap and cannot be separated safely, stop and ask.
 2. **Follow the approved scope.** Implement in the Plan's phases and keep its acceptance criteria. Small necessary deviations are allowed **only when documented**. New architecture, destructive edits, incompatible schema/API changes and external side effects outside the Plan require approval; do not self-authorize.
-3. **Implement and check incrementally.** Apply Ponytail principles. Reuse existing entry points, contracts, helpers and dependencies, and finish the approved scope with the smallest complete change. Before editing a fix, verify all affected callers, fixtures and setup paths. Add short, plain-language comments to key code that explain the reason behind a non-obvious invariant, side effect, filter, concurrency boundary or failure path. Keep identifiers, trivial control flow and data accessors self-explanatory. Run relevant focused checks after meaningful phases where possible. Do not automatically commit, push, deploy, rotate credentials or run destructive migrations without explicit permission.
-4. **Verify using evidence.** Run prescribed tests/build/lint where feasible. Record **actual commands, actual results**, and significant failure messages. For checks not run, write `未运行` plus reason. Compare final diff/status against baseline and exclude unrelated pre-existing modifications.
-5. **Write the Build Log and full changes.** Read `assets/build-log-template.md` and `assets/writing-guide.md`. Create both Markdown files even for partial or failed execution if file writes remain possible. The Build Log explains per changed file what was added, removed or changed and why it matters. Put the full verified changes into the sibling `-changes.md` file. State the comparison baseline and group files with headings, links, change type, and a brief description. Show all added and removed lines in fenced `diff` blocks under each file; fold unusually long blocks if the renderer supports it. Compare against the execution baseline, include new or untracked files and all subagent changes, and exclude unrelated pre-existing edits. Review the real working tree even when the app shows a turn summary. The two Markdown files are the review artifacts. Mention temporary experiment scripts only in the Build Log narrative, including their role in verification. Record Plan deviations, failed or unrun tests, risks and manual follow-up.
+3. **Implement and check incrementally.** Apply Ponytail principles. Reuse existing entry points, contracts, helpers and dependencies, and finish the approved scope with the smallest complete change. Before editing a fix, verify all affected callers, fixtures and setup paths. Run relevant focused checks after meaningful phases where possible. Do not automatically commit, push, deploy, rotate credentials or run destructive migrations without explicit permission.
 
-   Record each verification and isolation operation with the actual environment, downstream systems used (for example database, KV store and MQ), which resources and data were touched, read or mutated, and what was restored, cleaned or left behind. Explicitly record read-only checks and operations with no downstream writes. Provide an independent manual acceptance procedure with prerequisites, concrete commands or UI steps, example inputs, expected observations, pass/fail criteria and any test-data cleanup. Keep future/manual steps distinct from tests already run.
+   For every new or modified source file, including production code and tests:
+
+   - Add or update a file-level comment. It states the file's role, where it fits in the flow, and which dependencies it uses or which behavior it verifies.
+   - Describe what each function or method does. Include relevant inputs, results, side effects and failure behavior. One sentence is enough for a simple method.
+   - Add comments at key steps. Say why the step exists, which data or dependencies it touches, and any important constraints or failure paths.
+   - For tests, explain the scenario, how test data or faults are set up, and what the assertions prove.
+
+   Keep these comments readable, and limited to information the code alone does not convey.
+
+4. **Verify using evidence.** Run prescribed tests/build/lint where feasible. Record **actual commands, actual results**, and significant failure messages. For checks not run, write `未运行` plus reason. Compare final diff/status against baseline and exclude unrelated pre-existing modifications.
+5. **Write the Build Log and full changes.** Read `assets/build-log-template.md` and `assets/writing-guide.md`. Create both Markdown files even for partial or failed execution if file writes remain possible.
+
+   In the Build Log:
+   - Explain the change by module first, so the reader understands it without the diff. Then give a one-line-per-file table.
+   - In the test table, one check per row. Put changes between runs, key error messages and skipped cases in the prose under the table.
+   - Fill the environment-and-data table only when this run touched a database, cache, MQ, external service or temp files. Otherwise write one sentence saying nothing external was touched and drop the table.
+   - Record Plan deviations, failed or unrun tests, risks and manual follow-up. Mention temporary experiment scripts only in the narrative, including their role in verification.
+
+   In the `-changes.md` file:
+
+   - State the comparison baseline at the top.
+   - Group files with headings, links, change type and a brief description.
+   - Show all added and removed lines in fenced `diff` blocks. Fold unusually long blocks if the renderer supports it.
+   - Compare against the execution baseline: include new or untracked files and all subagent changes, and exclude unrelated pre-existing edits.
+   - Review the real working tree even when the app shows a turn summary.
+
+   Then check the Build Log against the length limits in section 0 and fix every overrun, the same way as for the Plan.
+
 6. **Close honestly.** Update only the Plan status, link to Build Log and optionally completion checkboxes (`completed` / `partial` / `blocked` / `failed`); preserve the user's design/review notes. If logging fails, clearly state the blocker. Return links to the Build Log and the full changes, the verified outcome, and remaining work.
 
 ## 5. Non-negotiable evidence rules
@@ -84,6 +136,6 @@ On execution, always re-read the **current on-disk Plan**, including user edits.
 
 ## References (read from this skill directory)
 
-- `assets/writing-guide.md` — mandatory style rules, diagram patterns and before/after writing examples
+- `assets/writing-guide.md` — writing rules, hard length limits, good/bad examples, diagram patterns and the final checklist
 - `assets/plan-template.md` — Plan structure
 - `assets/build-log-template.md` — factual implementation record
